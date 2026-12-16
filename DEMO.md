@@ -363,8 +363,6 @@ make explain RECIPE=chickpea-stew GUEST=sam SCENARIO_DIR=output/workshop/with-mi
 
 Each demo run also produces substitution results. Inspect the original-menu report in the selected directory; the final printed substitution table is not the original-menu table.
 
-**Discussion:** What evidence would be required if ingredient classifications themselves became incomplete? How should a future source-priority policy affect conflicting declarations? Which parts of the system would change?
-
 ## Findings, limits, and next steps
 
 The POC demonstrates real OWL entailment, source-aware explanations, nested recipes, independent dietary requirements, partial/conflicting evidence, and isolated substitutions. Tests cover expected consequences, non-entailments, intentional inconsistency, decision policies, validation, and CLI behavior.
