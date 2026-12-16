@@ -26,7 +26,7 @@ help:
 	  '  make explain   Display an existing recipe/guest explanation' \
 	  '  make query     Run a SELECT query over existing RDF exports' \
 	  '  make deps      Display the resolved Maven dependency tree' \
-	  '  make clean     Remove Maven build artifacts; keep reports and cache' \
+	  '  make clean     Remove target/ and output/; keep dependency cache' \
 	  '' \
 	  'Overrides: MVN, INPUT, OUTPUT, SCENARIO_DIR, RECIPE, GUEST, QUERY' \
 	  'Example: make explain RECIPE=pesto-pasta GUEST=sam SCENARIO_DIR=output/scenarios/S01' \
@@ -63,3 +63,4 @@ deps:
 
 clean:
 	$(MVN) clean
+	rm -rf -- output/

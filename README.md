@@ -23,8 +23,11 @@ make demo INPUT=data/menu_data.json OUTPUT=output-experiment
 
 Other tasks: `make compile`, `make build` (package and test), `make test`,
 `make run` (alias for demo), `make deps`, and `make clean`.
-`clean` removes Maven build artifacts while retaining generated reports and the
-dependency cache. `explain` and `query` read existing demo outputs; they do not
+`make clean` runs Maven clean, then removes `output/`, including generated reports
+and workshop copies. It keeps the dependency cache and leaves custom output
+directories untouched. Plain `mvn clean` only removes Maven build artifacts.
+Run `make demo` to regenerate results after cleaning.
+`explain` and `query` read existing demo outputs; they do not
 regenerate them. Override `QUERY` to select another query file and `SCENARIO_DIR`
 to inspect another scenario. The query command reads the union of the three RDF
 exports; the demo's `inferred-categories.txt` is queried from inferred facts only.
