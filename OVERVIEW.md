@@ -8,10 +8,7 @@ The application is a single Java CLI that answers “Which dishes can each guest
 
 ## Inputs and scope
 
-Source files in `~/Desktop/Assgn`:
-
 - `menu_data.json`: categories, ingredients, recipes, products, source declarations, guests, dietary requirements, catalog claims, and substitutions.
-- `rdf_owl_reasoner_poc_proposal.md`: technical proposal and implementation guidance.
 - `Hiring - OWL Reasoners - Candidate Brief.pdf`: original assignment; extracted and reviewed before implementation.
 
 The initial deliverable is a modular monolith with a repeatable CLI demo, RDF/OWL artifacts, SPARQL examples, JSON explanations, tests, and a README. No web server, database, distributed services, or production deployment is planned initially.
