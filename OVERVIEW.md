@@ -15,6 +15,36 @@ The initial deliverable is a modular monolith with a repeatable CLI demo, RDF/OW
 
 ## Architecture and responsibilities
 
+### Architecture diagram
+
+![Application architecture: demo computes results; explain and query inspect saved outputs.](docs/diagrams/architecture.svg)
+
+[Open the architecture diagram](docs/diagrams/architecture.svg). The SVG is embedded as an image so it does not require Mermaid support. Each command delegates to the relevant application, knowledge, and reporting services within one Java process.
+
+### Data-flow diagram
+
+![Demo data flow: JSON and OWL feed reasoning; Java applies evidence policy and exports separate reports.](docs/diagrams/data-flow.svg)
+
+[Open the data-flow diagram](docs/diagrams/data-flow.svg). HermiT receives the ontology and RDF premises. The decision engine uses live entailment queries plus source evidence; it does not read `inferred.ttl` to calculate outcomes.
+
+Plain-text flow, readable in any editor:
+
+```text
+make demo
+  → Load and validate menu_data.json
+  → Build asserted RDF and Java-resolved accepted ingredient links
+  → Combine both graphs with food-ontology.owl
+  → HermiT checks consistency and derives category/dish memberships
+  → Java assesses requirements using live entailments and evidence policy
+  → Save separate RDF/JSON reports and print the results
+
+make explain → Read saved decisions.json → Display evidence and outcomes
+make query   → Read saved RDF + a .rq file → Jena SELECT → Display facts
+```
+
+<details>
+<summary>Mermaid source for the reasoning data flow</summary>
+
 ```mermaid
 flowchart TD
     JSON[menu_data.json] --> INPUT[JSON loading and validation]
@@ -32,6 +62,8 @@ flowchart TD
     ACCEPTED --> QUERY
     INFERRED --> QUERY
 ```
+
+</details>
 
 | Layer | Responsibility |
 | --- | --- |
