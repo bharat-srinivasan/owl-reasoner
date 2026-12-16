@@ -1,0 +1,6 @@
+target/
+.mvn/repository/
+output/
+.DS_Store
+.idea
+.mvn

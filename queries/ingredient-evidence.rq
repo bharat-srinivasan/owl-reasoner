@@ -1,0 +1,7 @@
+PREFIX food: <https://example.org/menu/vocab/>
+SELECT ?product ?declaration ?source ?status ?ingredient
+WHERE {
+  ?product food:hasDeclaration ?declaration .
+  ?declaration food:source_id ?source ; food:list_status ?status ; food:declaresIngredient ?ingredient .
+}
+ORDER BY ?product ?declaration ?ingredient

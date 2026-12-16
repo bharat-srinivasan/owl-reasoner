@@ -1,0 +1,147 @@
+{
+  "schema": "menu-relational-starter-1.0",
+  "description": "Synthetic business records for the menu-planning experiment. Each array is a table and each object is a row. You may adapt or extend the data and explain your assumptions.",
+  "notes": [
+    "IDs are case-sensitive. Fields ending in _id link records. In recipe_components, component_type names the table containing component_id.",
+    "Food categories are business reference data. parent_category_id records the category hierarchy. The hierarchy and ingredient assignments cover the dietary categories relevant to this sample.",
+    "A dietary requirement excludes its excluded_category_id and the categories below it.",
+    "list_status is complete or partial. Complete means all direct items are listed; partial means the listed items are present but more may be missing. Nested items have their own declarations.",
+    "Sources identify where statements came from; no source priority is supplied. Catalog labels record statements made by the catalog.",
+    "The host is willing to consider the listed substitutions. Dietary suitability is still to be evaluated."
+  ],
+  "sources": [
+    {"id": "glossary", "name": "Synthetic category hierarchy and ingredient classifications"},
+    {"id": "recipe-card", "name": "Synthetic recipe descriptions"},
+    {"id": "maker-sheet", "name": "Product maker ingredient declarations"},
+    {"id": "supplier-sheet", "name": "Product supplier ingredient declarations"},
+    {"id": "shop-a", "name": "Grocery catalog A"},
+    {"id": "shop-b", "name": "Grocery catalog B"}
+  ],
+  "food_categories": [
+    {"id": "ingredient", "name": "Ingredient", "parent_category_id": null},
+    {"id": "plant", "name": "Plant", "parent_category_id": "ingredient"},
+    {"id": "animal", "name": "Animal", "parent_category_id": "ingredient"},
+    {"id": "neutral", "name": "Neutral", "parent_category_id": "ingredient"},
+    {"id": "fungal", "name": "Fungal", "parent_category_id": "ingredient"},
+    {"id": "dairy", "name": "Dairy", "parent_category_id": "animal"},
+    {"id": "cheese", "name": "Cheese", "parent_category_id": "dairy"},
+    {"id": "nut", "name": "Nut", "parent_category_id": "plant"},
+    {"id": "grain", "name": "Grain", "parent_category_id": "plant"},
+    {"id": "legume", "name": "Legume", "parent_category_id": "plant"},
+    {"id": "herb", "name": "Herb", "parent_category_id": "plant"},
+    {"id": "vegetable", "name": "Vegetable", "parent_category_id": "plant"},
+    {"id": "plant_oil", "name": "Plant oil", "parent_category_id": "plant"}
+  ],
+  "ingredients": [
+    {"id": "water", "name": "Water", "category_id": "neutral"},
+    {"id": "salt", "name": "Salt", "category_id": "neutral"},
+    {"id": "basil", "name": "Basil", "category_id": "herb"},
+    {"id": "olive_oil", "name": "Olive oil", "category_id": "plant_oil"},
+    {"id": "tomato", "name": "Tomato", "category_id": "vegetable"},
+    {"id": "wheat", "name": "Wheat", "category_id": "grain"},
+    {"id": "chickpea", "name": "Chickpea", "category_id": "legume"},
+    {"id": "parmesan", "name": "Parmesan", "category_id": "cheese"},
+    {"id": "cow_milk", "name": "Cow milk", "category_id": "dairy"},
+    {"id": "cashew", "name": "Cashew", "category_id": "nut"},
+    {"id": "oat", "name": "Oat", "category_id": "grain"},
+    {"id": "rice", "name": "Rice", "category_id": "grain"},
+    {"id": "nutritional_yeast", "name": "Nutritional yeast", "category_id": "fungal"}
+  ],
+  "dietary_requirements": [
+    {"id": "vegan", "name": "Vegan", "excluded_category_id": "animal"},
+    {"id": "dairy_free", "name": "Dairy free", "excluded_category_id": "dairy"},
+    {"id": "nut_free", "name": "Nut free", "excluded_category_id": "nut"}
+  ],
+  "guests": [
+    {"id": "mira", "name": "Mira"},
+    {"id": "leo", "name": "Leo"},
+    {"id": "sam", "name": "Sam"}
+  ],
+  "guest_requirements": [
+    {"guest_id": "mira", "requirement_id": "vegan"},
+    {"guest_id": "leo", "requirement_id": "dairy_free"},
+    {"guest_id": "sam", "requirement_id": "vegan"},
+    {"guest_id": "sam", "requirement_id": "nut_free"}
+  ],
+  "products": [
+    {"id": "basil-pesto", "name": "Basil pesto"},
+    {"id": "cashew-pesto", "name": "Cashew pesto"},
+    {"id": "oat-cream", "name": "Oat cream"},
+    {"id": "house-sauce", "name": "House sauce"},
+    {"id": "simple-dressing", "name": "Simple dressing"},
+    {"id": "tomato-sauce", "name": "Tomato sauce"}
+  ],
+  "product_declarations": [
+    {"id": "D01", "product_id": "basil-pesto", "source_id": "maker-sheet", "list_status": "complete"},
+    {"id": "D02", "product_id": "cashew-pesto", "source_id": "maker-sheet", "list_status": "complete"},
+    {"id": "D03", "product_id": "oat-cream", "source_id": "maker-sheet", "list_status": "complete"},
+    {"id": "D04", "product_id": "house-sauce", "source_id": "maker-sheet", "list_status": "partial"},
+    {"id": "D05", "product_id": "simple-dressing", "source_id": "maker-sheet", "list_status": "complete"},
+    {"id": "D06", "product_id": "tomato-sauce", "source_id": "maker-sheet", "list_status": "complete"},
+    {"id": "D07", "product_id": "tomato-sauce", "source_id": "supplier-sheet", "list_status": "complete"}
+  ],
+  "product_declaration_items": [
+    {"declaration_id": "D01", "ingredient_id": "basil"},
+    {"declaration_id": "D01", "ingredient_id": "olive_oil"},
+    {"declaration_id": "D01", "ingredient_id": "parmesan"},
+    {"declaration_id": "D02", "ingredient_id": "basil"},
+    {"declaration_id": "D02", "ingredient_id": "olive_oil"},
+    {"declaration_id": "D02", "ingredient_id": "cashew"},
+    {"declaration_id": "D02", "ingredient_id": "nutritional_yeast"},
+    {"declaration_id": "D03", "ingredient_id": "oat"},
+    {"declaration_id": "D03", "ingredient_id": "water"},
+    {"declaration_id": "D03", "ingredient_id": "olive_oil"},
+    {"declaration_id": "D04", "ingredient_id": "tomato"},
+    {"declaration_id": "D04", "ingredient_id": "olive_oil"},
+    {"declaration_id": "D05", "ingredient_id": "olive_oil"},
+    {"declaration_id": "D05", "ingredient_id": "water"},
+    {"declaration_id": "D05", "ingredient_id": "salt"},
+    {"declaration_id": "D06", "ingredient_id": "tomato"},
+    {"declaration_id": "D06", "ingredient_id": "olive_oil"},
+    {"declaration_id": "D07", "ingredient_id": "tomato"},
+    {"declaration_id": "D07", "ingredient_id": "olive_oil"},
+    {"declaration_id": "D07", "ingredient_id": "cow_milk"}
+  ],
+  "recipes": [
+    {"id": "pesto-pasta", "name": "Pesto pasta", "source_id": "recipe-card", "list_status": "complete"},
+    {"id": "creamy-bowl", "name": "Creamy bowl", "source_id": "recipe-card", "list_status": "complete"},
+    {"id": "party-salad", "name": "Party salad", "source_id": "recipe-card", "list_status": "complete"},
+    {"id": "chickpea-stew", "name": "Chickpea stew", "source_id": "recipe-card", "list_status": "complete"}
+  ],
+  "recipe_components": [
+    {"recipe_id": "pesto-pasta", "component_type": "ingredients", "component_id": "wheat"},
+    {"recipe_id": "pesto-pasta", "component_type": "products", "component_id": "basil-pesto"},
+    {"recipe_id": "pesto-pasta", "component_type": "ingredients", "component_id": "salt"},
+    {"recipe_id": "creamy-bowl", "component_type": "ingredients", "component_id": "rice"},
+    {"recipe_id": "creamy-bowl", "component_type": "ingredients", "component_id": "chickpea"},
+    {"recipe_id": "creamy-bowl", "component_type": "products", "component_id": "oat-cream"},
+    {"recipe_id": "party-salad", "component_type": "recipes", "component_id": "pesto-pasta"},
+    {"recipe_id": "party-salad", "component_type": "ingredients", "component_id": "tomato"},
+    {"recipe_id": "party-salad", "component_type": "products", "component_id": "simple-dressing"},
+    {"recipe_id": "chickpea-stew", "component_type": "ingredients", "component_id": "chickpea"},
+    {"recipe_id": "chickpea-stew", "component_type": "ingredients", "component_id": "tomato"},
+    {"recipe_id": "chickpea-stew", "component_type": "products", "component_id": "house-sauce"}
+  ],
+  "catalog_listings": [
+    {"id": "A01", "source_id": "shop-a", "product_id": "basil-pesto", "name": "Basil pesto"},
+    {"id": "B01", "source_id": "shop-b", "product_id": "basil-pesto", "name": "Green herb sauce"},
+    {"id": "A02", "source_id": "shop-a", "product_id": "cashew-pesto", "name": "Plant pesto"},
+    {"id": "B02", "source_id": "shop-b", "product_id": "cashew-pesto", "name": "Cashew basil sauce"},
+    {"id": "A03", "source_id": "shop-a", "product_id": "oat-cream", "name": "Oat cooking cream"},
+    {"id": "B03", "source_id": "shop-b", "product_id": "oat-cream", "name": "Oat cuisine"},
+    {"id": "A04", "source_id": "shop-a", "product_id": "house-sauce", "name": "House sauce"},
+    {"id": "B04", "source_id": "shop-b", "product_id": "simple-dressing", "name": "Simple dressing"},
+    {"id": "A05", "source_id": "shop-a", "product_id": "tomato-sauce", "name": "Tomato finishing sauce"}
+  ],
+  "catalog_labels": [
+    {"listing_id": "A01", "requirement_id": "vegan"},
+    {"listing_id": "A02", "requirement_id": "vegan"},
+    {"listing_id": "A03", "requirement_id": "dairy_free"}
+  ],
+  "substitutions": [
+    {"id": "S01", "source_product_id": "basil-pesto", "replacement_product_id": "cashew-pesto"},
+    {"id": "S02", "source_product_id": "basil-pesto", "replacement_product_id": "simple-dressing"},
+    {"id": "S03", "source_product_id": "house-sauce", "replacement_product_id": "simple-dressing"},
+    {"id": "S04", "source_product_id": "house-sauce", "replacement_product_id": "tomato-sauce"}
+  ]
+}

@@ -1,0 +1,23 @@
+@prefix food: <https://example.org/menu/vocab/> .
+@prefix cat: <https://example.org/menu/category/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://example.org/menu/ontology> a owl:Ontology .
+food:Recipe a owl:Class .
+food:Product a owl:Class .
+food:IngredientDeclaration a owl:Class .
+food:hasAcceptedIngredient a owl:ObjectProperty .
+cat:animal a owl:Class .
+cat:dairy a owl:Class .
+cat:nut a owl:Class .
+
+food:DairyContainingDish a owl:Class ; owl:equivalentClass [
+    a owl:Class ; owl:intersectionOf ( food:Recipe [ a owl:Restriction ;
+        owl:onProperty food:hasAcceptedIngredient ; owl:someValuesFrom cat:dairy ] ) ] .
+food:AnimalDerivedContainingDish a owl:Class ; owl:equivalentClass [
+    a owl:Class ; owl:intersectionOf ( food:Recipe [ a owl:Restriction ;
+        owl:onProperty food:hasAcceptedIngredient ; owl:someValuesFrom cat:animal ] ) ] .
+food:NutContainingDish a owl:Class ; owl:equivalentClass [
+    a owl:Class ; owl:intersectionOf ( food:Recipe [ a owl:Restriction ;
+        owl:onProperty food:hasAcceptedIngredient ; owl:someValuesFrom cat:nut ] ) ] .

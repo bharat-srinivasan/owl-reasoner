@@ -1,0 +1,7 @@
+PREFIX cat: <https://example.org/menu/category/>
+SELECT ?ingredient ?category
+WHERE {
+  ?ingredient a ?category .
+  FILTER(STRSTARTS(STR(?category), STR(cat:)))
+}
+ORDER BY ?ingredient ?category
